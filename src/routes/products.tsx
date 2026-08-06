@@ -259,6 +259,11 @@ function ProductsPage() {
           ))}
         </div>
 
+        <div className="mt-6 flex justify-center">
+          <AddProductDialog />
+        </div>
+
+
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {shown.map((p) => (
             <ProductCard key={p.id} product={p} />
