@@ -97,13 +97,13 @@ function OrderCakePage() {
           className="space-y-5 rounded-[2rem] border border-border bg-card p-6 shadow-soft sm:p-8"
         >
           <div className="grid gap-5 sm:grid-cols-2">
-            <Field label={`${t("Full Name", "ሙሉ ስም")} / ሙሉ ስም`} error={errors.fullName}>
+            <Field label={`${t("Full Name", "ሙሉ ስም")} / ሙሉ ስም`} error={errors["fullName"]}>
               <input name="fullName" className={fieldClass} placeholder="Abebe Kebede" />
             </Field>
-            <Field label={`${t("Phone Number", "ስልክ ቁጥር")} / ስልክ ቁጥር`} error={errors.phone}>
+            <Field label={`${t("Phone Number", "ስልክ ቁጥር")} / ስልክ ቁጥር`} error={errors["phone"]}>
               <input name="phone" className={fieldClass} placeholder="+251 9.. ... ..." />
             </Field>
-            <Field label={t("Occasion", "አጋጣሚ")} error={errors.occasion}>
+            <Field label={t("Occasion", "አጋጣሚ")} error={errors["occasion"]}>
               <select name="occasion" className={fieldClass} defaultValue="">
                 <option value="" disabled>
                   {t("Select occasion", "አጋጣሚ ይምረጡ")}
@@ -113,7 +113,7 @@ function OrderCakePage() {
                 ))}
               </select>
             </Field>
-            <Field label={t("Cake Type", "የኬክ ዓይነት")} error={errors.cakeType}>
+            <Field label={t("Cake Type", "የኬክ ዓይነት")} error={errors["cakeType"]}>
               <select name="cakeType" className={fieldClass} defaultValue="">
                 <option value="" disabled>
                   {t("Select cake type", "የኬክ ዓይነት ይምረጡ")}
@@ -123,7 +123,7 @@ function OrderCakePage() {
                 ))}
               </select>
             </Field>
-            <Field label={t("Cake Size", "የኬክ መጠን")} error={errors.cakeSize}>
+            <Field label={t("Cake Size", "የኬክ መጠን")} error={errors["cakeSize"]}>
               <select name="cakeSize" className={fieldClass} defaultValue="">
                 <option value="" disabled>
                   {t("Select size", "መጠን ይምረጡ")}
@@ -133,7 +133,7 @@ function OrderCakePage() {
                 ))}
               </select>
             </Field>
-            <Field label={t("Budget Range (ETB)", "የበጀት መጠን (ብር)")} error={errors.budget}>
+            <Field label={t("Budget Range (ETB)", "የበጀት መጠን (ብር)")} error={errors["budget"]}>
               <select name="budget" className={fieldClass} defaultValue="">
                 <option value="" disabled>
                   {t("Select budget", "በጀት ይምረጡ")}
@@ -145,18 +145,18 @@ function OrderCakePage() {
             </Field>
           </div>
 
-          <Field label={t("Preferred Pickup Date", "የመውሰጃ ቀን")} error={errors.pickupDate}>
+          <Field label={t("Preferred Pickup Date", "የመውሰጃ ቀን")} error={errors["pickupDate"]}>
             <input type="date" name="pickupDate" className={fieldClass} />
           </Field>
 
           <Field
             label={`${t("Message to Write on Cake", "በኬኩ ላይ የሚፃፍ መልዕክት")} / በኬኩ ላይ የሚፃፍ መልዕክት`}
-            error={errors.cakeMessage}
+            error={errors["cakeMessage"]}
           >
             <input name="cakeMessage" maxLength={120} className={fieldClass} placeholder="Happy Birthday!" />
           </Field>
 
-          <Field label={t("Additional Notes", "ተጨማሪ ማስታወሻ")} error={errors.notes}>
+          <Field label={t("Additional Notes", "ተጨማሪ ማስታወሻ")} error={errors["notes"]}>
             <textarea name="notes" rows={4} maxLength={600} className={fieldClass} />
           </Field>
 
@@ -179,7 +179,7 @@ function Field({
   children,
 }: {
   label: string;
-  error?: string;
+  error?: string | undefined;
   children: React.ReactNode;
 }) {
   return (
