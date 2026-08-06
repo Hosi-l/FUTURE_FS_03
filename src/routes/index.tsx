@@ -1,10 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Cake, HeartHandshake, Sparkles, Wheat, Clock, Phone } from "lucide-react";
+import { ArrowRight, Cake, HeartHandshake, Wheat, Clock, Phone } from "lucide-react";
 import { SiteLayout } from "@/components/site-layout";
 import { ProductCard } from "@/components/product-card";
 import { useLang } from "@/lib/i18n";
 import { categories, products } from "@/lib/products";
-import heroCake from "@/assets/hero-cake.jpg";
+import heroCakeDark from "@/assets/hero-cake-dark.jpg";
 import bakeryInterior from "@/assets/bakery-interior.jpg";
 import customCake from "@/assets/custom-cake.jpg";
 
@@ -34,46 +34,48 @@ function Home() {
   return (
     <SiteLayout>
       {/* Hero */}
-      <section className="relative overflow-hidden">
+      <section className="relative isolate min-h-[70vh] overflow-hidden bg-cocoa sm:min-h-[80vh]">
         <img
-          src={heroCake}
-          alt="Ethiopian-style birthday cake on a bakery counter"
-          width={1600}
-          height={1104}
-          className="absolute inset-0 h-full w-full object-cover opacity-25"
+          src={heroCakeDark}
+          alt="Tiered celebration cake with gold leaf on a dark marble counter"
+          width={1920}
+          height={1088}
+          className="absolute inset-0 h-full w-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-background/70 to-background" />
-        <div className="relative mx-auto max-w-4xl px-4 py-28 text-center sm:px-6 lg:py-36">
-          <span className="fade-up inline-flex items-center gap-2 rounded-full border border-accent/40 bg-card/70 px-4 py-1.5 text-xs font-semibold tracking-wide uppercase">
-            <Sparkles className="h-3.5 w-3.5 text-accent" />
-            {t("Freshly Baked. Made for Every Celebration.", "ትኩስ ጋግረን። ለሁሉም በዓል የተሠራ።")}
-          </span>
-          <h1 className="fade-up mt-6 font-display text-4xl leading-tight font-semibold sm:text-6xl">
-            {t("Freshly Baked for Every Celebration", "ለሁሉም በዓል ትኩስ ጋግረን")}
+        <div className="absolute inset-0 bg-gradient-to-r from-cocoa via-cocoa/80 to-cocoa/20" />
+        <div className="absolute inset-0 bg-gradient-to-t from-cocoa/90 via-transparent to-cocoa/40" />
+        <div className="relative mx-auto flex min-h-[70vh] max-w-7xl flex-col justify-center px-6 py-24 sm:min-h-[80vh] sm:px-10 lg:px-16">
+          <p className="fade-up text-[0.7rem] tracking-[0.35em] text-accent uppercase">
+            {t("Est. 2010 · Golden Bakery", "ከ2010 ጀምሮ · ጎልደን ቤከሪ")}
+          </p>
+          <h1 className="fade-up mt-6 max-w-3xl font-display text-4xl leading-[1.05] font-semibold text-background sm:text-6xl lg:text-7xl">
+            {t("Where every slice ", "እያንዳንዱ ቁራጭ ")}
+            <span className="text-accent italic">{t("tastes like gold.", "እንደ ወርቅ ጣፋጭ ነው።")}</span>
           </h1>
-          <p className="fade-up mx-auto mt-5 max-w-2xl text-base text-muted-foreground sm:text-lg">
+          <p className="fade-up mt-6 max-w-xl text-sm/relaxed text-background/70 sm:text-base">
             {t(
-              "Delicious cakes, fresh bread, pastries, and desserts prepared for birthdays, celebrations, and everyday moments.",
-              "ለልደት፣ ለበዓላትና ለዕለት ተዕለት ጊዜያት የሚዘጋጁ ጣፋጭ ኬኮች፣ ትኩስ ዳቦ፣ ፓስትሪና ጣፋጮች።",
+              "Discover Golden Bakery — freshly baked cakes, warm bread and hand-finished celebration desserts, made new every morning.",
+              "ጎልደን ቤከሪን ይወቁ — ትኩስ ኬኮች፣ ሞቅ ያለ ዳቦና በእጅ የተሠሩ የበዓል ጣፋጮች፣ በየጠዋቱ አዲስ።",
             )}
           </p>
-          <div className="fade-up mt-9 flex flex-wrap justify-center gap-3">
+          <div className="fade-up mt-10 flex flex-wrap gap-3">
             <Link
-              to="/products"
-              className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-transform hover:scale-[1.03]"
+              to="/order-cake"
+              className="inline-flex items-center gap-2 rounded-full bg-accent px-7 py-3 text-sm font-semibold text-accent-foreground transition-transform hover:scale-[1.03]"
             >
-              {t("Explore Products", "ምርቶችን ይመልከቱ")}
+              {t("Order a Cake", "ኬክ ይዘዙ")}
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
-              to="/order-cake"
-              className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-card px-6 py-3 text-sm font-semibold transition-transform hover:scale-[1.03]"
+              to="/products"
+              className="inline-flex items-center gap-2 rounded-full border border-background/30 px-7 py-3 text-sm font-semibold text-background transition-colors hover:bg-background/10"
             >
-              {t("Order a Cake", "ኬክ ይዘዙ")}
+              {t("Explore the menu", "ምናሌውን ይመልከቱ")}
             </Link>
           </div>
         </div>
       </section>
+
 
       {/* Featured */}
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
